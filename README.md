@@ -1,0 +1,38 @@
+# Portfolio
+
+My portfolio site. Plain HTML, CSS and JavaScript, with nothing to install or build.
+
+## Preview it
+
+Double-click `index.html` to open it in your browser, and refresh after each change.
+
+In VS Code, the Live Server extension does the refreshing for you: right-click `index.html` and pick "Open with Live Server".
+
+## Where things are
+
+| To change | Go to |
+| --- | --- |
+| Any text | `index.html`. Search for `====` to jump between pages |
+| Colours | The top of `css/style.css` |
+| Fonts, sizes and spacing | `css/style.css`, grouped by part of the site |
+| Pictures | `images/`. Replace a file and keep its name to swap it |
+| The onboard video | `video/onboard.mp4`, with its still image in `images/onboard-poster.webp` |
+| Numbers in the line charts | `js/chart-data.js` |
+| Numbers in the bar charts | `index.html`. Search for `class="bars"`, and change the `width` as well as the number |
+| The light behind the mouse | `.glow` in `css/style.css` for the look, `js/glow.js` for the speed |
+
+`js/charts.js` draws the charts, `js/display.js` draws the FPGA display and `js/pages.js` switches between pages.
+
+## How pages work
+
+The whole site is one HTML file. Each page is a `<main id="v-NAME">` block, and only one shows at a time. `#velocity` in the address opens `<main id="v-velocity">`.
+
+To add a page:
+
+1. Copy an existing `<main>` block in `index.html` and give it a new `id`, such as `v-new-project`. Keep `hidden` on it.
+2. Add `"new-project": "Page title"` to the list in `js/pages.js`.
+3. Link to it from the home page with `<a href="#new-project">`.
+
+## Credits
+
+The track photo (`images/track.webp`) is by shadowcat, FSAE-A media, 2026 competition. Keep the credit under it wherever it's used.

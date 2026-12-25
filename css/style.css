@@ -1,0 +1,678 @@
+/* ---------- Colours. Change these to recolour the whole site ---------- */
+:root {
+  color-scheme: light;
+  --bg: #f3f1ec;
+  --ink: #1a1a18;
+  --mute: #65645f;
+  --panel: #e8e6df;
+  --line: #d8d6cf;
+  --soft: #aeaca4;
+  --blue: #234e74;
+}
+* {
+  box-sizing: border-box;
+  min-width: 0;
+}
+html {
+  background: var(--bg);
+}
+body {
+  margin: 0;
+  color: var(--ink);
+  font:
+    17px/1.6 "Albert Sans",
+    system-ui,
+    sans-serif;
+  overflow-x: clip;
+}
+.w {
+  max-width: 1240px;
+  margin: auto;
+  padding-inline: clamp(18px, 4vw, 48px);
+}
+h1,
+h2,
+h3,
+p,
+ul,
+figure,
+dl,
+dd {
+  margin: 0;
+}
+h1 {
+  font-size: clamp(34px, 5.6vw, 64px);
+  line-height: 1.05;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+h2 {
+  font-size: clamp(22px, 2.4vw, 28px);
+  line-height: 1.25;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+h3 {
+  font-size: 20px;
+  line-height: 1.3;
+  font-weight: 600;
+}
+a {
+  color: inherit;
+  text-underline-offset: 4px;
+  text-decoration-thickness: 1px;
+}
+a:focus-visible,
+summary:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 4px;
+}
+
+/* ---------- Top bar ---------- */
+header .w {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  min-height: 76px;
+  gap: 20px;
+}
+header a {
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+header b {
+  font-weight: 600;
+  white-space: nowrap;
+}
+nav {
+  display: flex;
+  gap: clamp(16px, 3vw, 32px);
+  margin-left: auto;
+}
+nav a:hover {
+  text-decoration: underline;
+}
+.home .name {
+  visibility: hidden;
+}
+
+/* ---------- Home: name, About and CV list ---------- */
+.big {
+  font-size: clamp(50px, 11.6vw, 154px);
+  line-height: 0.95;
+  letter-spacing: -0.045em;
+  margin-left: -0.05em;
+  padding-block: clamp(28px, 5vw, 64px) clamp(28px, 4vw, 52px);
+}
+.about {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: 40px clamp(32px, 7vw, 104px);
+  padding-bottom: clamp(64px, 9vw, 128px);
+}
+.about p {
+  font-size: clamp(18px, 1.75vw, 21px);
+  line-height: 1.55;
+  max-width: 34em;
+}
+.about p + p {
+  margin-top: 1em;
+}
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 28px;
+  margin-top: 22px;
+}
+.links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-weight: 500;
+}
+.cv dt {
+  color: var(--mute);
+  font-size: 15px;
+  margin-top: 22px;
+}
+.cv dt:first-child {
+  margin-top: 0;
+}
+.cv dd {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  padding-top: 4px;
+  line-height: 1.45;
+}
+.cv dd span:last-child:not(:first-child) {
+  color: var(--mute);
+  white-space: nowrap;
+  flex: none;
+}
+
+/* ---------- Home: university work rows ---------- */
+.sec {
+  padding-bottom: clamp(64px, 9vw, 128px);
+}
+.sec > h2 {
+  font-size: clamp(28px, 3.6vw, 42px);
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+  margin-bottom: clamp(20px, 2.6vw, 32px);
+}
+.row {
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 6fr) 7.5em;
+  gap: 6px 32px;
+  padding-block: clamp(22px, 2.4vw, 30px);
+  border-top: 1px solid var(--line);
+  text-decoration: none;
+}
+.row:last-child {
+  border-bottom: 1px solid var(--line);
+}
+.row h3 {
+  font-size: clamp(20px, 1.9vw, 23px);
+}
+.row small {
+  display: block;
+  font-size: 15px;
+  color: var(--mute);
+  margin-top: 4px;
+  font-weight: 400;
+}
+.row p {
+  max-width: 36em;
+}
+.row .e {
+  text-align: right;
+  font-size: 15px;
+  color: var(--mute);
+  line-height: 1.8;
+}
+a.row .e {
+  color: var(--blue);
+  font-weight: 500;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  font-size: 16px;
+}
+a.row:hover h3 {
+  color: var(--blue);
+}
+
+/* ---------- Home: projects ---------- */
+.feat {
+  padding-bottom: clamp(28px, 4vw, 52px);
+}
+.feat .pic {
+  display: block;
+}
+.feat .pic img {
+  aspect-ratio: 2/1;
+  object-fit: cover;
+}
+.feat .row {
+  border: 0;
+  padding-block: 18px 0;
+}
+.cr {
+  font-size: 15px;
+  color: var(--mute);
+  margin-top: 10px !important;
+}
+.cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 40px clamp(24px, 4vw, 56px);
+}
+.cards > * {
+  text-decoration: none;
+}
+.cards h3 {
+  margin-top: 18px;
+}
+.cards small {
+  display: block;
+  font-size: 15px;
+  color: var(--mute);
+  margin-top: 4px;
+  font-weight: 400;
+}
+.cards p {
+  margin-top: 10px;
+  max-width: 34em;
+}
+.cards .e {
+  display: inline-block;
+  margin-top: 12px;
+  color: var(--blue);
+  font-weight: 500;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  font-size: 16px;
+}
+.cards a:hover h3 {
+  color: var(--blue);
+}
+.th img {
+  aspect-ratio: 3/2;
+  object-fit: cover;
+}
+.th img.fit {
+  object-fit: contain;
+  padding: 12% 22%;
+  mix-blend-mode: multiply;
+}
+
+/* ---------- Velocity page: photos and logo ---------- */
+.three {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 32px 24px;
+  padding: 8px 0 clamp(40px, 5vw, 72px);
+}
+.three img {
+  aspect-ratio: 3/4;
+  object-fit: cover;
+}
+.rig img {
+  max-width: 860px;
+  margin: auto;
+  padding: clamp(20px, 4vw, 48px);
+}
+.logo {
+  width: clamp(120px, 14vw, 170px);
+  height: auto;
+  display: block;
+  mix-blend-mode: multiply;
+  margin-bottom: 24px;
+}
+video {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: #000;
+}
+
+/* ---------- Picture frame, used everywhere ---------- */
+.pic {
+  background: var(--panel);
+  overflow: hidden;
+}
+.pic img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* ---------- Project pages: title, facts and text sections ---------- */
+.intro {
+  padding-block: clamp(32px, 5vw, 72px) clamp(36px, 5vw, 72px);
+}
+.intro p {
+  font-size: clamp(18px, 1.8vw, 21px);
+  line-height: 1.5;
+  color: var(--mute);
+  max-width: 36em;
+  margin-top: 20px;
+}
+.rows {
+  border-top: 1px solid var(--line);
+  padding-block: clamp(36px, 5vw, 64px);
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+  gap: 16px 32px;
+}
+.rows > div {
+  max-width: 44em;
+}
+.rows p + p {
+  margin-top: 14px;
+}
+.rows li {
+  margin-top: 12px;
+}
+.rows ul {
+  padding-left: 1.1em;
+}
+.rows li:first-child {
+  margin-top: 0;
+}
+.rows li::marker {
+  color: var(--soft);
+}
+
+/* ---------- Footer ---------- */
+footer {
+  border-top: 1px solid var(--line);
+  padding-block: 28px 44px;
+}
+footer .w {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 32px;
+}
+footer a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+
+/* ---------- Project pages: facts row, figures and tables ---------- */
+.facts {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px 32px;
+  padding-block: 24px;
+  border-block: 1px solid var(--line);
+  margin-top: clamp(32px, 4vw, 56px);
+}
+.facts dt {
+  color: var(--mute);
+  font-size: 15px;
+}
+.wide {
+  padding-bottom: clamp(40px, 5vw, 72px);
+}
+figure h3 {
+  margin-bottom: 16px;
+}
+figcaption {
+  color: var(--mute);
+  font-size: 15px;
+  margin-top: 12px;
+  max-width: 46em;
+}
+figure .pic:not(.shot) {
+  background: none;
+  overflow: visible;
+}
+.two {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 48px 56px;
+  padding-bottom: clamp(40px, 5vw, 72px);
+}
+
+/* ---------- Charts ---------- */
+.ch {
+  position: relative;
+}
+.ch svg {
+  width: 100%;
+  display: block;
+  overflow: visible;
+}
+.ch text {
+  font:
+    14px "Albert Sans",
+    system-ui,
+    sans-serif;
+  fill: var(--mute);
+}
+.ch text.k {
+  fill: var(--ink);
+  font-weight: 600;
+}
+.tip {
+  position: absolute;
+  pointer-events: none;
+  background: var(--ink);
+  color: var(--bg);
+  font-size: 14px;
+  line-height: 1.45;
+  padding: 8px 12px;
+  white-space: nowrap;
+  visibility: hidden;
+  top: 0;
+}
+details {
+  margin-top: 8px;
+  font-size: 15px;
+}
+summary {
+  cursor: pointer;
+  color: var(--mute);
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+table {
+  border-collapse: collapse;
+  width: 100%;
+  font-variant-numeric: tabular-nums;
+}
+th,
+td {
+  text-align: right;
+  padding: 6px 8px;
+  border-bottom: 1px solid var(--line);
+  font-weight: 400;
+}
+th {
+  color: var(--mute);
+}
+th:first-child,
+td:first-child {
+  text-align: left;
+  padding-left: 0;
+}
+.res td {
+  padding-block: 12px;
+}
+.res tr:first-child td {
+  font-weight: 600;
+}
+
+/* ---------- Bars, display drawing and instruction encoding ---------- */
+[hidden] {
+  display: none !important;
+}
+.rows b {
+  font-weight: 500;
+}
+.bars {
+  display: grid;
+  gap: 18px;
+}
+.bars div {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 6px 12px;
+  font-size: 16px;
+}
+.bars i {
+  grid-row: 2;
+  grid-column: 1/-1;
+  height: 14px;
+  background: var(--soft);
+}
+.bars i.hi {
+  background: var(--blue);
+}
+.bars b {
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+.seg {
+  background: #1b1b1a;
+  padding: clamp(28px, 5vw, 64px);
+  display: flex;
+  justify-content: center;
+}
+.seg svg {
+  width: min(100%, 640px);
+  height: auto;
+  display: block;
+}
+.sl {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-height: 44px;
+  margin-top: 14px;
+  font-size: 16px;
+}
+.sl input {
+  flex: 1;
+  max-width: 360px;
+  accent-color: var(--blue);
+  height: 44px;
+}
+.sl output {
+  min-width: 3.5em;
+  font-variant-numeric: tabular-nums;
+  font-weight: 500;
+}
+.enc {
+  display: grid;
+  gap: 20px;
+}
+.er {
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+  gap: 8px 32px;
+  align-items: center;
+}
+.er p {
+  font-weight: 500;
+  line-height: 1.35;
+}
+.er small {
+  display: block;
+  font:
+    14px/1.5 ui-monospace,
+    Menlo,
+    Consolas,
+    monospace;
+  color: var(--mute);
+}
+.bits {
+  display: grid;
+  grid-template-columns: repeat(16, minmax(0, 1fr));
+  gap: 2px;
+}
+.bits span {
+  background: var(--panel);
+  text-align: center;
+  padding: 12px 0;
+  font-size: 15px;
+  line-height: 1.3;
+  white-space: nowrap;
+}
+.bits .op {
+  background: #d6d3ca;
+  letter-spacing: 0.12em;
+}
+.bits .nw {
+  background: var(--blue);
+  color: #fff;
+}
+
+/* ---------- Light behind the mouse ---------- */
+.glow {
+  position: fixed;
+  left: -330px;
+  top: -330px;
+  width: 660px;
+  height: 660px;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.5s;
+  background: radial-gradient(
+    closest-side,
+    #fffaeb 0,
+    #fffaebd9 25%,
+    #fffaeb70 55%,
+    #fffaeb00 100%
+  );
+}
+@media (hover: none) {
+  .glow {
+    display: none;
+  }
+}
+
+/* ---------- Phones ---------- */
+@media (max-width: 760px) {
+  .cards,
+  .three {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .feat .pic img {
+    aspect-ratio: 3/2;
+  }
+  .er {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .bits span {
+    font-size: 13px;
+  }
+  .sl {
+    flex-wrap: wrap;
+    gap: 0 14px;
+  }
+  .two,
+  .rows,
+  .about,
+  .row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .row .e {
+    text-align: left;
+  }
+  .facts {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  header .w {
+    min-height: 60px;
+    gap: 12px;
+  }
+  header a {
+    font-size: 15px;
+  }
+  nav {
+    gap: 14px;
+  }
+  .home nav {
+    margin-left: 0;
+  }
+  .home .name {
+    display: none;
+  }
+}
+
+/* ---------- Velocity page: cockpit versions ---------- */
+.ver {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 28px 20px;
+  margin-top: 24px;
+}
+.ver figure {
+  margin: 0;
+}
+.ver img {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: var(--panel);
+}
+.ver b {
+  display: block;
+  color: var(--ink, #1c1c1a);
+  font-weight: 600;
+}
+@media (max-width: 760px) {
+  .ver {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
