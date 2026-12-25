@@ -100,12 +100,31 @@ nav a:hover {
 }
 
 /* ---------- Home: name, About and CV list ---------- */
+.hero {
+  position: relative;
+  display: grid;
+  align-items: center;
+  /* The space around my name: smallest, share of the screen, largest */
+  min-height: clamp(400px, 60svh, 860px);
+  margin-bottom: clamp(24px, 4vw, 56px);
+}
+.hero .w {
+  width: 100%;
+}
+.dunes {
+  position: absolute;
+  inset: -76px 0 0; /* starts behind the top bar */
+  z-index: -1;
+  width: 100%;
+  height: calc(100% + 76px);
+  pointer-events: none;
+  mask-image: linear-gradient(transparent 4%, #000 38%, #000 72%, transparent);
+}
 .big {
   font-size: clamp(50px, 11.6vw, 154px);
   line-height: 0.95;
   letter-spacing: -0.045em;
   margin-left: -0.05em;
-  padding-block: clamp(28px, 5vw, 64px) clamp(28px, 4vw, 52px);
 }
 .about {
   display: grid;
@@ -367,6 +386,68 @@ footer p {
   margin-left: auto;
   font-size: 15px;
   color: var(--mute);
+}
+
+/* ---------- Floating contact bar ---------- */
+.contact-bar {
+  position: fixed;
+  bottom: max(20px, env(safe-area-inset-bottom));
+  left: 50%;
+  z-index: 1;
+  display: flex;
+  gap: 24px;
+  padding-inline: 24px;
+  border-radius: 24px;
+  background: var(--ink);
+  color: var(--bg);
+  font-size: 15px;
+  white-space: nowrap;
+  transform: translate(-50%, 12px);
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 0.25s,
+    transform 0.25s,
+    visibility 0.25s;
+}
+.contact-bar.shown {
+  transform: translate(-50%, 0);
+  opacity: 1;
+  visibility: visible;
+}
+.contact-bar a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  text-decoration: none;
+}
+.contact-bar .short {
+  display: none;
+}
+@media (max-width: 760px) {
+  .contact-bar .long {
+    display: none;
+  }
+  .contact-bar .short {
+    display: inline;
+  }
+}
+.contact-bar a:hover {
+  text-decoration: underline;
+}
+.contact-bar a:focus-visible {
+  outline-color: var(--bg);
+  outline-offset: -4px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .contact-bar {
+    transition: none;
+  }
+}
+@media print {
+  .contact-bar {
+    display: none;
+  }
 }
 
 /* ---------- Project pages: facts row, figures and tables ---------- */

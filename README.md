@@ -19,9 +19,10 @@ In VS Code, the Live Server extension does the refreshing for you: right-click `
 | The onboard video | `video/onboard.mp4`, with its still image in `images/onboard-poster.webp` |
 | Numbers in the line charts | `js/chart-data.js` |
 | Numbers in the bar charts | `index.html`. Search for `class="bars"`, and change the `width` as well as the number |
+| The dunes behind my name | The settings at the top of `js/dunes.js` |
 | The sand trail behind the mouse | The settings at the top of `js/glow.js` |
 
-`js/charts.js` draws the charts, `js/display.js` draws the FPGA display and `js/pages.js` switches between pages.
+`js/charts.js` draws the charts, `js/display.js` draws the FPGA display, `js/pages.js` switches between pages and `js/contact-bar.js` shows and hides the floating contact bar.
 
 ## How pages work
 

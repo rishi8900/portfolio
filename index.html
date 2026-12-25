@@ -28,8 +28,11 @@
 
     <!-- ==================== HOME ==================== -->
     <main id="v-home">
+      <div class="hero">
+        <canvas class="dunes" aria-hidden="true"></canvas>
+        <div class="w"><h1 class="big">Rishi Kanneganti</h1></div>
+      </div>
       <div class="w">
-        <h1 class="big">Rishi Kanneganti</h1>
         <section class="about" id="about">
           <div>
             <p>
@@ -1323,7 +1326,18 @@
       <div class="w">
         <!-- To add an entry, copy a block from <div class="rows"> to its last </div>,
              paste it here at the top, then change the date and the text.
-             More changes on the same day go in the same block, as another <li>. -->
+             A block can hold as many changes as you like, one <li> for each. -->
+        <div class="rows">
+          <h2>25 December 2026</h2>
+          <div>
+            <ul>
+              <li>Gave my name more space on the home page.</li>
+              <li>Added dune lines behind it that shift with the mouse.</li>
+              <li>Added a floating bar, so my email and LinkedIn are always within reach.</li>
+            </ul>
+          </div>
+        </div>
+
         <div class="rows">
           <h2>25 December 2026</h2>
           <div>
@@ -1343,6 +1357,14 @@
       </div>
     </main>
 
+    <!-- ==================== FLOATING CONTACT BAR ==================== -->
+    <!-- Phones show the short word "Email", so the bar covers less of the page -->
+    <aside class="contact-bar" aria-label="Contact">
+      <a href="mailto:rishi.kanneganti@gmail.com"
+        ><span class="long">rishi.kanneganti@gmail.com</span><span class="short">Email</span></a
+      ><a href="https://www.linkedin.com/in/rishi-kanneganti">LinkedIn</a>
+    </aside>
+
     <!-- ==================== FOOTER, shown on every page ==================== -->
     <footer id="contact">
       <div class="w">
@@ -1357,6 +1379,8 @@
     <script src="js/charts.js"></script>
     <script src="js/display.js"></script>
     <script src="js/pages.js"></script>
+    <script src="js/dunes.js"></script>
+    <script src="js/contact-bar.js"></script>
     <script src="js/glow.js"></script>
   </body>
 </html>
