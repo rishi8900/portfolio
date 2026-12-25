@@ -15,6 +15,7 @@
     "molecular-dynamics": "Molecular dynamics",
     "formula-sport": "ANU Formula Sport",
     velocity: "Velocity Simulations",
+    changelog: "Changelog",
   };
 
   // Links that scroll to a part of the home page or the footer

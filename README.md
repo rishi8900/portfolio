@@ -33,6 +33,10 @@ To add a page:
 2. Add `"new-project": "Page title"` to the list in `js/pages.js`.
 3. Link to it from the home page with `<a href="#new-project">`.
 
+## Adding to the changelog
+
+In `index.html`, search for `CHANGELOG`. Copy the block for the latest date, paste it above, then change the date and the list. Keep the newest at the top.
+
 ## Credits
 
 The track photo (`images/track.webp`) is by shadowcat, FSAE-A media, 2026 competition. Keep the credit under it wherever it's used.

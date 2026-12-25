@@ -355,12 +355,18 @@ footer {
 footer .w {
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
   gap: 4px 32px;
 }
 footer a {
   display: inline-flex;
   align-items: center;
   min-height: 44px;
+}
+footer p {
+  margin-left: auto;
+  font-size: 15px;
+  color: var(--mute);
 }
 
 /* ---------- Project pages: facts row, figures and tables ---------- */
@@ -640,6 +646,9 @@ td:first-child {
   }
   .home .name {
     display: none;
+  }
+  footer p {
+    margin: 8px 0 0;
   }
 }
 
