@@ -14,6 +14,8 @@
       href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400;500;600&display=swap"
     />
     <link rel="stylesheet" href="css/style.css" />
+    <link rel="icon" href="images/icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="images/icon-phone.png" />
   </head>
   <body class="home">
     <div class="glow" aria-hidden="true"></div>
@@ -21,7 +23,9 @@
       <div class="w">
         <a class="name" href="#home"><b>Rishi Kanneganti</b></a>
         <nav>
-          <a href="#uni">Uni work</a><a href="#projects">Projects</a><a href="#contact">Contact</a>
+          <a class="desk" href="#about">About</a><a href="#projects">Projects</a
+          ><a href="#coursework">Coursework</a><a href="#contact">Contact</a
+          ><a class="resume" href="rishi-kanneganti-resume.pdf" target="_blank">Resume</a>
         </nav>
       </div>
     </header>
@@ -30,7 +34,10 @@
     <main id="v-home">
       <div class="hero">
         <canvas class="dunes" aria-hidden="true"></canvas>
-        <div class="w"><h1 class="big">Rishi Kanneganti</h1></div>
+        <div class="w">
+          <h1 class="big">Rishi Kanneganti</h1>
+          <p class="sub">Final year computing student</p>
+        </div>
       </div>
       <div class="w">
         <section class="about" id="about">
@@ -44,7 +51,7 @@
               I spend my spare time on music, motorsports, rowing and football, though motorsports has taken up more of it than 
               the rest. I got into sim racing early on and couldn't find a decent rig in Singapore that I could afford, so I 
               started designing my own and ended up running a business out of it. That carried on at ANU, where I was 
-              Delivery Lead for the Formula Sport team the year we came first overall in the combustion class at FSAE-A.
+              Delivery Lead for the Formula Sport team the year we came first overall in the combustion class at <span style="white-space: nowrap">FSAE-A.</span>
             </p>
             <p>
               In between, I spent two years in the Singapore Army, where I led a platoon of 30 as a sergeant. I finish my degree 
@@ -52,7 +59,8 @@
             </p>
             <div class="links">
               <a href="mailto:rishi.kanneganti@gmail.com">rishi.kanneganti@gmail.com</a
-              ><a href="https://www.linkedin.com/in/rishi-kanneganti">LinkedIn</a>
+              ><a href="https://www.linkedin.com/in/rishi-kanneganti">LinkedIn</a
+              ><a href="rishi-kanneganti-resume.pdf" target="_blank">Resume (PDF)</a>
             </div>
           </div>
           <dl class="cv">
@@ -73,114 +81,252 @@
             <dd><span>Vivado, Git, R, Power BI, Tableau, JMP</span></dd>
           </dl>
         </section>
-        <section class="sec" id="uni">
-          <h2>University work</h2>
-          <a class="row" href="#dna-kernel"
-            ><h3>DNA distance kernel<small>COMP3320, 2026</small></h3>
-            <p>
-              C and OpenMP code that compares every pair of 4,096 DNA sequences. It runs 47.5 times
-              faster on 48 cores than on one.
-            </p>
-            <span class="e">Read more</span></a
-          >
-          <a class="row" href="#fpga-display"
-            ><h3>FPGA display system<small>ENGN4213, 2026. Pair project</small></h3>
-            <p>
-              A Verilog design on a Basys 3 board for drawing and saving patterns on its displays. I
-              did the brightness control, PWM and pattern memory.
-            </p>
-            <span class="e">Read more</span></a
-          >
-          <a class="row" href="#train-server"
-            ><h3>Train control server<small>COMP2310, 2026</small></h3>
-            <p>
-              A multithreaded C server that books trains into station timetables over TCP. A thread
-              pool in the controller made it 3.3 times faster than the serial version.
-            </p>
-            <span class="e">Read more</span></a
-          >
-          <a class="row" href="#cpu-extensions"
-            ><h3>CPU instruction set extensions<small>COMP2300, 2026</small></h3>
-            <p>
-              Added immediates, offset addressing and single-cycle function calls to a 16-bit
-              teaching CPU, without breaking existing programs.
-            </p>
-            <span class="e">Read more</span></a
-          >
-          <a class="row" href="#molecular-dynamics"
-            ><h3>Molecular dynamics<small>COMP3320, 2026</small></h3>
-            <p>
-              Profiled an atom simulation in C, found the slow part and rewrote it to use about 25
-              times fewer cycles than my first version.
-            </p>
-            <span class="e">Read more</span></a
-          >
-        </section>
-        <section class="sec" id="projects">
-          <h2>Projects and extracurriculars</h2>
-          <div class="feat">
-            <a href="#formula-sport" class="pic" tabindex="-1" aria-hidden="true"
-              ><img src="images/track.webp" width="2000" height="1333" alt=""
-            /></a>
-            <p class="cr">Photo: shadowcat, FSAE-A media, 2026 competition</p>
-            <a class="row" href="#formula-sport"
-              ><h3>ANU Formula Sport<small>Delivery Lead and senior leadership, 2026</small></h3>
-              <p>
-                I ran delivery for ANU's Formula Student team: test days, competition logistics and
-                keeping the technical and operations sides on the same plan. We came first overall
-                in the combustion class at FSAE-A 2026.
-              </p>
-              <span class="e">Read more</span></a
-            >
-          </div>
-          <div class="cards">
-            <a href="#velocity"
-              ><div class="pic th">
-                <img
-                  class="fit"
-                  src="images/velocity-logo.webp"
-                  width="1100"
-                  height="701"
-                  alt="Velocity Simulations logo"
-                  loading="lazy"
-                />
+      </div>
+      <section class="band" id="work" aria-label="Projects and coursework">
+        <div class="w">
+          <div class="stage">
+            <div class="side">
+              <div class="tabs" role="tablist" aria-label="Type of work">
+                <button
+                  type="button"
+                  role="tab"
+                  id="tab-projects"
+                  aria-controls="list-projects"
+                  aria-selected="true"
+                >
+                  Projects</button
+                ><button
+                  type="button"
+                  role="tab"
+                  id="tab-coursework"
+                  aria-controls="list-coursework"
+                  aria-selected="false"
+                  tabindex="-1"
+                >
+                  Coursework
+                </button>
               </div>
-              <h3>Velocity Simulations<small>Founder, 2022 to 2026</small></h3>
-              <p>
-                My sim racing business in Singapore. I designed more than 10 cockpits and
-                accessories, and ran sourcing, stock and support.
-              </p>
-              <span class="e">Read more</span></a
-            >
-            <div>
-              <div class="pic th">
-                <img
-                  src="images/ssa.webp"
-                  width="960"
-                  height="1280"
-                  alt="Students cooking at a barbecue in a park"
-                  style="object-position: 50% 58%"
-                  loading="lazy"
-                />
+              <div class="pick" id="list-projects" role="tabpanel" aria-labelledby="tab-projects">
+                <button
+                  type="button"
+                  class="has-pic"
+                  aria-expanded="true"
+                  aria-controls="p-velocity"
+                >
+                  <span class="thumb fit"
+                    ><img src="images/velocity-logo.webp" alt="" loading="lazy" /></span
+                  ><span class="t">Velocity Simulations<small>Founder, 2022 to 2026</small></span>
+                </button>
+                <div class="open" id="p-velocity">
+                  <div class="fig photo fit">
+                    <img
+                      src="images/cockpit.webp"
+                      width="1700"
+                      height="1391"
+                      alt="The VS08 GT cockpit frame in black aluminium"
+                    />
+                  </div>
+                  <strong class="num">10+ products</strong
+                  ><span class="base">Sim racing cockpits and accessories.</span>
+                  <p class="about-it">
+                    I started this business in Singapore. I designed the products and handled the
+                    sourcing, stock and customer support.
+                  </p>
+                  <a class="go" href="#velocity">Read more</a>
+                </div>
+                <button
+                  type="button"
+                  class="has-pic"
+                  aria-expanded="false"
+                  aria-controls="p-formula-sport"
+                >
+                  <span class="thumb"><img src="images/track.webp" alt="" loading="lazy" /></span
+                  ><span class="t">ANU Formula Sport<small>Delivery Lead, 2026</small></span>
+                </button>
+                <div class="open" id="p-formula-sport" hidden>
+                  <div class="fig photo">
+                    <img
+                      src="images/track.webp"
+                      width="2000"
+                      height="1333"
+                      alt="The ANU Formula Sport car on track"
+                      loading="lazy"
+                    />
+                  </div>
+                  <p class="cr">Photo: shadowcat, FSAE-A media, 2026 competition</p>
+                  <strong class="num">1st overall</strong
+                  ><span class="base">Combustion class, FSAE-A 2026.</span>
+                  <p class="about-it">
+                    We won the combustion class in the year I was Delivery Lead. I organised test
+                    days and competition logistics, and designed the heel cups for the car.
+                  </p>
+                  <a class="go" href="#formula-sport">Read more</a>
+                </div>
+                <button type="button" class="has-pic" aria-expanded="false" aria-controls="p-ssa">
+                  <span class="thumb"><img src="images/ssa.webp" alt="" loading="lazy" /></span
+                  ><span class="t"
+                    >ANU Singapore Students' Association<small>Treasurer, 2025 to 2026</small></span
+                  >
+                </button>
+                <div class="open" id="p-ssa" hidden>
+                  <div class="fig photo">
+                    <img
+                      src="images/ssa.webp"
+                      width="960"
+                      height="1280"
+                      alt="Students cooking at a barbecue in a park"
+                      style="object-position: 50% 58%"
+                      loading="lazy"
+                    />
+                  </div>
+                  <p class="about-it">I managed the club's budget and approved spending.</p>
+                </div>
               </div>
-              <h3>ANU Singapore Students' Association<small>Treasurer, 2025 to 2026</small></h3>
-              <p>
-                I looked after the budget, spending and finances for the club that supports
-                Singaporean students at ANU.
-              </p>
+              <div
+                class="pick"
+                id="list-coursework"
+                role="tabpanel"
+                aria-labelledby="tab-coursework"
+                hidden
+              >
+                <button type="button" aria-expanded="false" aria-controls="p-dna">
+                  <span class="t"
+                    >DNA distance kernel<small>COMP3320. C, performance, concurrency</small></span
+                  ><span class="n">47.5x</span>
+                </button>
+                <div class="open" id="p-dna" hidden>
+                  <div class="fig">
+                    <svg
+                      id="threads-line"
+                      viewBox="0 0 100 100"
+                      preserveAspectRatio="none"
+                      role="img"
+                      aria-label="Speedup rises almost in a straight line from 1 thread to 48"
+                    ></svg
+                    ><label class="range"
+                      ><span>Threads</span
+                      ><input type="range" id="threads" min="0" max="8" value="8" /><output
+                        id="threads-out"
+                        for="threads"
+                        >48</output
+                      ></label
+                    >
+                  </div>
+                  <strong class="num"><span id="threads-speed">47.5x faster</span></strong
+                  ><span class="base"><span id="threads-time"></span></span>
+                  <p class="about-it">
+                    A C program that compares every pair of 4,096 DNA sequences. I used OpenMP and
+                    SIMD, and ran it on the Gadi supercomputer.
+                  </p>
+                  <a class="go" href="#dna-kernel">Read more</a>
+                </div>
+                <button type="button" aria-expanded="false" aria-controls="p-fpga">
+                  <span class="t"
+                    >FPGA display system<small>ENGN4213. FPGA, Verilog, pair project</small></span
+                  ><span class="n">5 modes</span>
+                </button>
+                <div class="open" id="p-fpga" hidden>
+                  <div class="fig dark" id="seg-home"></div>
+                  <strong class="num">5 modes</strong
+                  ><span class="base"
+                    >I built two, my partner built two, and we did the last one together.</span
+                  >
+                  <p class="about-it">
+                    A Verilog design for drawing and saving patterns on the displays of a Basys 3
+                    board. I did the brightness control, PWM and pattern memory.
+                  </p>
+                  <a class="go" href="#fpga-display">Read more</a>
+                </div>
+                <button type="button" aria-expanded="false" aria-controls="p-train">
+                  <span class="t"
+                    >Train control server<small>COMP2310. C, concurrency, networking</small></span
+                  ><span class="n">3.3x</span>
+                </button>
+                <div class="open" id="p-train" hidden>
+                  <div class="fig">
+                    <div class="bars">
+                      <div><span>Serial version</span><i style="width: 100%"></i><b>46.1 s</b></div>
+                      <div>
+                        <span>Threaded version</span><i style="width: 30.1%" class="hi"></i
+                        ><b>13.9 s</b>
+                      </div>
+                    </div>
+                    <span>Time for the controller to finish the benchmark</span>
+                  </div>
+                  <strong class="num">3.3x faster</strong
+                  ><span class="base"
+                    >This is only the controller. The station got 22.6% slower.</span
+                  >
+                  <p class="about-it">
+                    A C server that books trains into station timetables over TCP. I added threads
+                    and compared each part with its serial version.
+                  </p>
+                  <a class="go" href="#train-server">Read more</a>
+                </div>
+                <button type="button" aria-expanded="false" aria-controls="p-cpu">
+                  <span class="t"
+                    >CPU instruction set extensions<small
+                      >COMP2300. Architecture, assembly</small
+                    ></span
+                  ><span class="n">16-bit</span>
+                </button>
+                <div class="open" id="p-cpu" hidden>
+                  <div class="fig">
+                    <div
+                      class="calls"
+                      role="img"
+                      aria-label="A main program calling a function, which calls another one"
+                    >
+                      <span>Main program</span><span>First call</span
+                      ><span>Call inside a call</span>
+                    </div>
+                  </div>
+                  <strong class="num">16-bit CPU</strong
+                  ><span class="base">With four extensions added.</span>
+                  <p class="about-it">
+                    I added constants, address offsets, pointer updates and function calls to the
+                    teaching CPU used in the course. The original tests still pass.
+                  </p>
+                  <a class="go" href="#cpu-extensions">Read more</a>
+                </div>
+                <button type="button" aria-expanded="false" aria-controls="p-md">
+                  <span class="t">Molecular dynamics<small>COMP3320. C, performance</small></span
+                  ><span class="n">25x</span>
+                </button>
+                <div class="open" id="p-md" hidden>
+                  <div class="fig">
+                    <div class="bars">
+                      <div>
+                        <span>My earlier version</span><i style="width: 100%"></i><b>25.5</b>
+                      </div>
+                      <div>
+                        <span>Final version</span><i style="width: 3.9%" class="hi"></i><b>1</b>
+                      </div>
+                    </div>
+                    <span>CPU cycles, relative to the final version</span>
+                  </div>
+                  <strong class="num">25x fewer cycles</strong
+                  ><span class="base">Compared with my own earlier version, at 2,744 atoms.</span>
+                  <p class="about-it">
+                    A C program that simulates atoms pushing and pulling on each other. I used Intel
+                    Advisor and PAPI to find the slow part, then rewrote it.
+                  </p>
+                  <a class="go" href="#molecular-dynamics">Read more</a>
+                </div>
+              </div>
             </div>
           </div>
-        </section>
-      </div>
+        </div>
+      </section>
     </main>
 
     <!-- ==================== DNA DISTANCE KERNEL (COMP3320) ==================== -->
     <main id="v-dna-kernel" hidden>
-      <div class="w intro" style="padding-bottom: 0">
+      <div class="w intro">
         <h1>DNA distance kernel</h1>
         <p>
-          A C program that works out how different every pair of DNA sequences is. On 48 cores it
-          gets through 4,096 sequences in 73 milliseconds.
+          A C program that works out how different each pair of DNA sequences is. I wrote it for an
+          assignment and ran it on Gadi, a supercomputer in Canberra.
         </p>
         <dl class="facts">
           <div>
@@ -201,7 +347,7 @@
           </div>
         </dl>
       </div>
-      <div class="w" style="padding-top: clamp(36px, 5vw, 64px)">
+      <div class="w">
         <figure class="wide">
           <h3>Speedup by number of threads</h3>
           <div class="pic"><div class="ch" data-c="strong"></div></div>
@@ -215,85 +361,63 @@
           <h2>Background</h2>
           <div>
             <p>
-              The Jukes-Cantor distance estimates how far apart two DNA sequences are from the
-              number of positions where they differ. To compare a whole set, you need every pair, so
-              doubling the sequences means about four times the work.
+              The program uses the Jukes-Cantor distance, which estimates how far apart two
+              sequences are from how many positions differ. Every pair has to be compared, so twice
+              as many sequences is about four times the work.
             </p>
             <p>
-              The job was to make this fast on one node of Gadi, then explain what was limiting it.
+              The assignment was to make it run fast on one Gadi node and explain what was limiting
+              the speed.
             </p>
           </div>
         </div>
         <div class="rows">
-          <h2>Design decisions</h2>
+          <h2>What I did</h2>
           <div>
-            <ul>
-              <li>
-                <b>Tiles of 16 sequences.</b> At 10,000 sites, a pair of tiles is 320 KB, which fits
-                in a core's 1 MB L2 cache. Each thread can work on a pair without going back to main
-                memory.
-              </li>
-              <li>
-                <b>Counting the right operations.</b> The hot loop compares bytes and does no
-                floating-point maths. I used a limit based on byte compares, 19.7 trillion
-                operations a second, instead of the chip's 4.9 TFLOP/s peak.
-              </li>
-              <li>
-                <b>Measuring memory bandwidth.</b> The datasheet says 282 GB/s. I measured 171 GB/s
-                with a STREAM triad test and used that.
-              </li>
-            </ul>
+            <p>
+              I wrote a serial version first. Then I used OpenMP to split the work across threads,
+              and SIMD to speed up the inner loop.
+            </p>
+            <p>
+              I timed it on three datasets using 1 to 48 threads. I also measured the node's memory
+              bandwidth, because the datasheet figure was a lot higher than what I got.
+            </p>
           </div>
         </div>
         <div class="rows">
           <h2>Outcome</h2>
           <div>
             <p>
-              The deep dataset ran in 0.073 seconds on 48 threads, down from 3.46 seconds on one.
-              That is 99% efficiency. Adding SIMD made it about twice as fast as the OpenMP version
-              without it, at every thread count.
+              The deep dataset took 3.46 seconds on one thread and 0.073 seconds on 48, which is
+              47.5 times faster. SIMD made it about twice as fast at every thread count.
             </p>
             <p>
-              Medium and wide scaled less well, at 41.9 and 38.4 times. They give each thread only
-              43 pairs of tiles, against 685 for deep, so it is harder to share the work evenly.
-              Wide also reads 3.2 MB per pair of tiles, which doesn't fit in L2.
+              The other two didn't scale as well. On 48 threads, medium was 41.9 times faster and
+              wide was 38.4 times faster.
             </p>
           </div>
         </div>
-        <div class="two">
-          <figure>
-            <h3>Efficiency as the problem grows with the threads</h3>
-            <div class="pic"><div class="ch" data-c="weak"></div></div>
-            <figcaption>Work per thread stays the same. 100% would mean no slowdown.</figcaption>
-            <div data-t="weak"></div>
-          </figure>
-          <figure>
-            <h3>Predicted memory limit against measured speed</h3>
-            <div class="pic"><div class="ch" data-c="roof"></div></div>
-            <figcaption>
-              Billions of operations a second on 48 threads. The measured line starts above the
-              predicted limit because most of the data came from cache. Both axes are logarithmic.
-            </figcaption>
-            <div data-t="roof"></div>
-          </figure>
-        </div>
+        <figure class="wide">
+          <h3>Efficiency as the problem grows with the threads</h3>
+          <div class="pic"><div class="ch" data-c="weak"></div></div>
+          <figcaption>
+            The work per thread is kept the same, and the problem grows by adding more sequences or
+            making each one longer.
+          </figcaption>
+          <div data-t="weak"></div>
+        </figure>
         <div class="rows">
           <h2>What I learned</h2>
           <div>
             <ul>
               <li>
-                Tiling cut the data requested by 16 times, but the code only got 1.7 times faster.
-                The caches were already supplying most of that data, so memory wasn't what was
-                slowing it down.
+                The way the problem grows makes a difference. When I made the sequences longer,
+                efficiency on 48 threads dropped to 76%. When I added more sequences, it stayed at
+                95%.
               </li>
               <li>
-                The standard roofline model said memory would be the limit until 115 operations per
-                byte. In my tests the limit was gone by 4. The model assumes data comes from main
-                memory, and most of mine came from cache.
-              </li>
-              <li>
-                How a problem grows matters. Longer sequences dropped efficiency to 76% on 48
-                threads. More sequences kept it at 95%.
+                Memory didn't seem to be what was limiting it. Going by the timings, most of the
+                data was already coming from cache.
               </li>
             </ul>
           </div>
@@ -303,27 +427,29 @@
           <div>
             <ul>
               <li>
-                The inner loop. Each core compares 7.6 sites per cycle and the hardware limit is 64,
-                so there is more to gain there than in memory.
+                The inner loop is still a long way from what the hardware can do. Each core compares
+                7.6 sites per cycle, and the limit is 64.
               </li>
               <li>
-                The evidence. I worked out the cache behaviour from timings. Reading the hardware
-                counters would confirm it.
+                I only worked out the cache behaviour from timings, so I'd use hardware counters to
+                check it.
               </li>
             </ul>
           </div>
         </div>
-        <div class="rows"><a href="#uni">Back to uni work</a></div>
+        <div class="ends">
+          <a href="#coursework">Back to coursework</a><a href="#fpga-display">Next: FPGA display system</a>
+        </div>
       </div>
     </main>
 
     <!-- ==================== FPGA DISPLAY SYSTEM (ENGN4213) ==================== -->
     <main id="v-fpga-display" hidden>
-      <div class="w intro" style="padding-bottom: 0">
+      <div class="w intro">
         <h1>FPGA display system</h1>
         <p>
-          A Verilog design that lets you draw patterns on a Basys 3 board, one display segment at a
-          time, and set how bright each segment is.
+          A pair project in Verilog for the Basys 3 board. You can draw patterns on its displays one
+          segment at a time, and set how bright each segment is.
         </p>
         <dl class="facts">
           <div>
@@ -340,11 +466,11 @@
           </div>
           <div>
             <dt>Team</dt>
-            <dd>Two people. I did brightness, PWM and pattern storage</dd>
+            <dd>Two people. I did the brightness, PWM and pattern storage</dd>
           </div>
         </dl>
       </div>
-      <div class="w" style="padding-top: clamp(36px, 5vw, 64px)">
+      <div class="w">
         <figure class="wide">
           <h3>Brightness control</h3>
           <div class="seg" id="seg"></div>
@@ -356,68 +482,44 @@
             ></output
           ></label>
           <figcaption>
-            A drawing of the display showing one of the stored patterns. On the board you hold the
-            centre button and the level goes up every 100 ms.
+            This is a drawing of the display. On the actual board, you hold the centre button to
+            raise the level.
           </figcaption>
         </figure>
         <div class="rows">
           <h2>Background</h2>
           <div>
             <p>
-              The board has four seven-segment displays, so there are 28 segments to control. The
-              design moves a cursor between them, turns them on and off, sets their brightness and
-              saves the result to one of eight pages.
+              The board has four seven-segment displays, which is 28 segments. You move a cursor
+              between them, turn them on or off, set the brightness and save the pattern to one of
+              eight pages.
             </p>
-            <p>
-              We each built two modes on our own, then combined them into a fifth. All five run from
-              one bitstream.
-            </p>
+            <p>We each built two modes, then worked together on a fifth that combines them.</p>
           </div>
         </div>
         <div class="rows">
-          <h2>Design decisions</h2>
+          <h2>What I did</h2>
           <div>
-            <ul>
-              <li>
-                <b>One 100 MHz clock.</b> Slower parts of the design wait for a one-cycle enable
-                pulse. No divided clocks means no signals crossing between clock domains.
-              </li>
-              <li>
-                <b>8-bit PWM.</b> There are only 16 brightness levels, but a 4-bit counter would
-                leave no room to space them properly after gamma correction. With 256 steps the dim
-                levels stay distinct.
-              </li>
-              <li>
-                <b>Outputs that only change on a clock edge.</b> The brightness state machine
-                registers its output, so it can't glitch when a button input changes mid-cycle.
-              </li>
-            </ul>
+            <p>
+              I did the brightness side. That was setting the level with a button, gamma correction
+              so the steps look even, the PWM that dims each segment, and the memory that stores the
+              patterns.
+            </p>
+            <p>
+              My partner did the cursor and the segment editing, and we did the fifth mode together.
+            </p>
           </div>
         </div>
-        <figure class="wide" style="padding-top: 8px">
-          <h3>Gamma correction</h3>
-          <div class="pic"><div class="ch" data-c="gamma"></div></div>
-          <figcaption>
-            How long a segment is lit for at each brightness level, out of 256 clock cycles. Eyes
-            notice small changes more when the light is dim, so the low levels sit closer together.
-          </figcaption>
-          <div data-t="gamma"></div>
-        </figure>
         <div class="rows">
           <h2>Outcome</h2>
           <div>
             <ul>
-              <li>All five modes work from a single bitstream.</li>
+              <li>All five modes run from one bitstream.</li>
               <li>
-                PWM refreshes at 390 kHz and each digit at 250 Hz, both too fast to see flicker.
+                The PWM runs at 390 kHz and each digit refreshes at 250 Hz, so you can't see any
+                flicker.
               </li>
-              <li>
-                The pattern memory holds eight pages, with 4 bits of brightness for every segment.
-              </li>
-              <li>
-                Merging the two halves removed a second memory, a duplicate set of lookup tables and
-                a second display driver.
-              </li>
+              <li>It can store eight pages, and every segment keeps its own brightness.</li>
             </ul>
           </div>
         </div>
@@ -425,12 +527,9 @@
           <h2>What I learned</h2>
           <div>
             <p>
-              The hardest part was joining the two halves. Mine sent out one digit at a time with a
-              brightness for each segment. My partner's held all 28 segments at once as on or off,
-              so the display driver couldn't take both.
-            </p>
-            <p>
-              We moved everything to my format and drew the cursor on top of the stored pattern.
+              Joining our two halves was the hardest part. We had stored the display data
+              differently, so the display driver couldn't read both and we had to agree on one
+              format.
             </p>
           </div>
         </div>
@@ -438,22 +537,23 @@
           <h2>What I'd improve</h2>
           <div>
             <p>
-              The display driver still takes separate inputs for the cursor modes. Putting all the
-              segment data on one PWM input would remove more duplicated hardware.
+              Some of the hardware around the display driver is still duplicated. I'd take that out.
             </p>
           </div>
         </div>
-        <div class="rows"><a href="#uni">Back to uni work</a></div>
+        <div class="ends">
+          <a href="#coursework">Back to coursework</a><a href="#train-server">Next: Train control server</a>
+        </div>
       </div>
     </main>
 
     <!-- ==================== TRAIN CONTROL SERVER (COMP2310) ==================== -->
     <main id="v-train-server" hidden>
-      <div class="w intro" style="padding-bottom: 0">
+      <div class="w intro">
         <h1>Train control server</h1>
         <p>
-          A C server that books trains into station timetables. Several clients can book at once
-          without two trains getting the same slot.
+          A C server that books trains into station timetables. Several clients can send bookings at
+          the same time.
         </p>
         <dl class="facts">
           <div>
@@ -474,30 +574,28 @@
           </div>
         </dl>
       </div>
-      <div class="w" style="padding-top: clamp(36px, 5vw, 64px)">
+      <div class="w">
         <div class="two">
           <figure>
             <h3>Controller: time to finish the benchmark</h3>
             <div class="bars">
-              <div><span>One client at a time</span><i style="width: 100%"></i><b>46.1 s</b></div>
+              <div><span>Without threads</span><i style="width: 100%"></i><b>46.1 s</b></div>
               <div>
-                <span>Pool of 8 threads</span><i style="width: 30.1%" class="hi"></i><b>13.9 s</b>
+                <span>With threads</span><i style="width: 30.1%" class="hi"></i><b>13.9 s</b>
               </div>
             </div>
-            <figcaption>The thread pool made the controller 3.3 times faster.</figcaption>
+            <figcaption>The controller was 3.3 times faster with threads.</figcaption>
           </figure>
           <figure>
             <h3>Station: time to finish the benchmark</h3>
             <div class="bars">
               <div>
-                <span>No thread pool</span><i style="width: 30.2%" class="hi"></i><b>13.9 s</b>
+                <span>Without threads</span><i style="width: 30.2%" class="hi"></i><b>13.9 s</b>
               </div>
-              <div><span>Pool of 1</span><i style="width: 34.4%"></i><b>15.8 s</b></div>
-              <div><span>Pool of 4</span><i style="width: 37.1%"></i><b>17.1 s</b></div>
-              <div><span>Pool of 16</span><i style="width: 37.6%"></i><b>17.3 s</b></div>
+              <div><span>With threads</span><i style="width: 37.1%"></i><b>17.1 s</b></div>
             </div>
             <figcaption>
-              The same idea made the station slower. Both charts use the same scale.
+              The station was 22.6% slower with threads. Both charts use the same scale.
             </figcaption>
           </figure>
         </div>
@@ -505,53 +603,38 @@
           <h2>Background</h2>
           <div>
             <p>
-              Clients connect to a controller, which checks each request and passes it to the right
-              station. Every station runs as its own process and keeps a timetable of 15-minute
-              slots for each platform.
+              Clients connect to a controller, which checks each request and sends it to the right
+              station. Each station is its own process and keeps a timetable for every platform.
             </p>
             <p>
-              The job was to make both parts handle requests at the same time, keep the timetables
-              correct, and measure whether it helped.
+              The assignment was to get both parts handling requests at the same time without
+              breaking the timetables, then measure whether it helped.
             </p>
           </div>
         </div>
         <div class="rows">
-          <h2>Design decisions</h2>
+          <h2>What I did</h2>
           <div>
-            <ul>
-              <li>
-                <b>Fixed thread pools.</b> Eight workers in the controller and four in each station,
-                fed from a bounded queue. A controller worker stays with one client, so that
-                client's requests are handled in order.
-              </li>
-              <li>
-                <b>A lock for each time slot.</b> Requests for different times can run together.
-                Writers get priority, so bookings aren't held up by a stream of lookups.
-              </li>
-              <li>
-                <b>Claiming the whole time range first.</b> A coordinator lets a request in only
-                when nothing it clashes with is using those slots. Nothing waits while holding a
-                lock, so it can't deadlock.
-              </li>
-              <li>
-                <b>Keeping text requests.</b> I also built a 24-byte binary format. It was less than
-                1% faster, which is within the noise, so I kept the version I could read and test by
-                hand.
-              </li>
-            </ul>
+            <p>
+              I added threads to the controller and the stations, and locking so two trains can't be
+              booked into the same slot. Then I benchmarked each part against its serial version.
+            </p>
+            <p>
+              I also tried a binary format for the requests. It was less than 1% faster, so I stayed
+              with text because it's easier to read and test.
+            </p>
           </div>
         </div>
         <div class="rows">
           <h2>Outcome</h2>
           <div>
             <p>
-              The controller pool cut the benchmark from 46.1 to 13.9 seconds. The gain is close to
-              the number of clients, three or four, because they no longer queue behind each other.
+              The controller's benchmark went from 46.1 to 13.9 seconds, because clients weren't
+              waiting behind each other anymore.
             </p>
             <p>
-              The station pool of four made things 22.6% slower. CPU time per request went from 53
-              to 103 microseconds, because handing work to a thread and taking the locks cost as
-              much as the request itself.
+              The station got 22.6% slower. CPU time per request went from 53 to 103 microseconds,
+              because sharing the work between threads cost about as much as the request itself.
             </p>
           </div>
         </div>
@@ -560,17 +643,12 @@
           <div>
             <ul>
               <li>
-                Threads only pay off when the work is bigger than the cost of sharing it. A station
-                request is too short for that with four clients.
+                Threads only help if the work takes longer than the cost of sharing it. A station
+                request is too short for that.
               </li>
               <li>
-                My first version locked slots one by one in order. It couldn't deadlock, but a
-                waiting request still held slots that others needed. That is why I added the
-                coordinator.
-              </li>
-              <li>
-                The locking ended up finer than it needed to be. The coordinator is enough to keep
-                bookings correct by itself.
+                My first version of the locking worked, but requests waited on each other more than
+                they had to, so I redid it.
               </li>
             </ul>
           </div>
@@ -580,31 +658,25 @@
           <div>
             <ul>
               <li>
-                Keep connections open between the controller and stations. Right now every request
-                opens a new one.
+                I'd keep connections open between the controller and the stations. At the moment
+                every request opens a new one.
               </li>
-              <li>
-                Use one lock per platform, and an index from train to platform so a lookup doesn't
-                scan them all.
-              </li>
-              <li>Run fewer threads per station.</li>
-              <li>Use epoll for clients, so an idle client doesn't take up a worker.</li>
+              <li>I'd run fewer threads per station.</li>
             </ul>
-            <p style="margin-top: 14px">I haven't measured these yet.</p>
+            <p>I haven't tested either of these yet.</p>
           </div>
         </div>
-        <div class="rows"><a href="#uni">Back to uni work</a></div>
+        <div class="ends">
+          <a href="#coursework">Back to coursework</a><a href="#cpu-extensions">Next: CPU instruction set extensions</a>
+        </div>
       </div>
     </main>
 
     <!-- ==================== CPU INSTRUCTION SET EXTENSIONS (COMP2300) ==================== -->
     <main id="v-cpu-extensions" hidden>
-      <div class="w intro" style="padding-bottom: 0">
+      <div class="w intro">
         <h1>CPU instruction set extensions</h1>
-        <p>
-          Four additions to QuAC, a 16-bit teaching CPU. Each one reuses hardware from the one
-          before, and older programs still run.
-        </p>
+        <p>I added four extensions to QuAC, the 16-bit teaching CPU we used in the course.</p>
         <dl class="facts">
           <div>
             <dt>Course</dt>
@@ -624,101 +696,61 @@
           </div>
         </dl>
       </div>
-      <div class="w" style="padding-top: clamp(36px, 5vw, 64px)">
-        <figure class="wide">
-          <h3>How the new instructions fit in 16 bits</h3>
-          <div class="enc">
-            <div class="er">
-              <p>Add a constant<small>addi</small></p>
-              <div class="bits">
-                <span style="grid-column: span 4" class="op">1110</span
-                ><span style="grid-column: span 1" class="">c</span
-                ><span style="grid-column: span 3" class="">rd</span
-                ><span style="grid-column: span 8" class="nw">8-bit constant</span>
-              </div>
-            </div>
-            <div class="er">
-              <p>Load, register offset<small>ldr rd, [ra, rb]</small></p>
-              <div class="bits">
-                <span style="grid-column: span 4" class="op">0100</span
-                ><span style="grid-column: span 1" class="">c</span
-                ><span style="grid-column: span 3" class="">rd</span
-                ><span style="grid-column: span 1" class="nw">0</span
-                ><span style="grid-column: span 3" class="">ra</span
-                ><span style="grid-column: span 1" class="nw">1</span
-                ><span style="grid-column: span 3" class="nw">rb</span>
-              </div>
-            </div>
-            <div class="er">
-              <p>Load, constant offset<small>ldr rd, [ra, imm4]</small></p>
-              <div class="bits">
-                <span style="grid-column: span 4" class="op">0100</span
-                ><span style="grid-column: span 1" class="">c</span
-                ><span style="grid-column: span 3" class="">rd</span
-                ><span style="grid-column: span 1" class="nw">1</span
-                ><span style="grid-column: span 3" class="">ra</span
-                ><span style="grid-column: span 4" class="nw">imm4</span>
-              </div>
-            </div>
-            <div class="er">
-              <p>Load, then move the pointer<small>ldr rd, [ra], rb</small></p>
-              <div class="bits">
-                <span style="grid-column: span 4" class="op">0101</span
-                ><span style="grid-column: span 1" class="">c</span
-                ><span style="grid-column: span 3" class="">rd</span
-                ><span style="grid-column: span 1" class="nw">0</span
-                ><span style="grid-column: span 3" class="">ra</span
-                ><span style="grid-column: span 1" class="nw">0</span
-                ><span style="grid-column: span 3" class="nw">rb</span>
-              </div>
-            </div>
-          </div>
-          <figcaption>
-            Opcode first, then the condition bit (c) and registers. The blue parts carry the new
-            behaviour. Both offset loads share the original load opcode.
-          </figcaption>
-        </figure>
+      <div class="w">
+        <div class="wide">
+          <h3>The four extensions</h3>
+          <table class="ext">
+            <thead>
+              <tr>
+                <th scope="col">Extension</th>
+                <th scope="col">What it lets a program do</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Constants</th>
+                <td>Add, subtract, AND and XOR with a number written in the instruction</td>
+              </tr>
+              <tr>
+                <th scope="row">Offsets</th>
+                <td>Load and store at an address plus an offset</td>
+              </tr>
+              <tr>
+                <th scope="row">Pointer updates</th>
+                <td>Access memory and move the pointer in the same instruction</td>
+              </tr>
+              <tr>
+                <th scope="row">Stack and function calls</th>
+                <td>Push, pop, call and return</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
         <div class="rows">
           <h2>Background</h2>
           <div>
             <p>
               The base CPU could only do maths between registers, and could only load from an
-              address already in a register. Simple things like adding 1 to a counter or reading the
-              next item in an array took extra instructions.
+              address that was already in a register. Adding 1 to a counter or reading the next item
+              in an array took extra instructions.
             </p>
-            <p>There were eight unused opcodes to work with.</p>
           </div>
         </div>
         <div class="rows">
-          <h2>Design decisions</h2>
+          <h2>What I did</h2>
           <div>
-            <ul>
-              <li>
-                <b>Constants in the instruction.</b> Add, subtract, AND and XOR can take an 8-bit
-                constant. That used four opcodes. I picked ones whose bits already matched the ALU
-                controls, which kept the decoding simple.
-              </li>
-              <li>
-                <b>Offsets without new opcodes.</b> Loads and stores had spare bits, so offsets went
-                there. The cost was a third read port on the register file.
-              </li>
-              <li>
-                <b>Memory access and pointer update in one cycle.</b> This took the last four
-                opcodes and a second write port.
-              </li>
-              <li>
-                <b>A stack from what was already there.</b> Push, pop and return are just loads and
-                stores with an offset. Only call needed new hardware.
-              </li>
-            </ul>
+            <p>
+              I designed each extension, built it in the simulator and wrote tests for the new
+              control signals. After each one, I ran the original CPU tests again.
+            </p>
           </div>
         </div>
         <div class="rows">
           <h2>Outcome</h2>
           <div>
             <p>
-              Function calls run in a single cycle and can be nested. The original CPU tests passed
-              after every extension, and I wrote tests for each new control signal.
+              The original tests passed after every extension. Function calls take one cycle and can
+              be nested.
             </p>
           </div>
         </div>
@@ -727,44 +759,33 @@
           <div>
             <ul>
               <li>
-                The order mattered. The read port I added for offset stores also supplies the jump
-                address for call, so later extensions needed less hardware.
+                The order I built them in made a difference, because later extensions could reuse
+                hardware from earlier ones.
               </li>
               <li>
-                Instruction bits run out quickly. With two registers in the instruction there were
-                only 4 bits left for a constant, which covers -8 to 7. Anything bigger has to go
-                through a register.
+                Instruction bits run out quickly. After the registers, there were only a few left
+                for a constant.
               </li>
             </ul>
           </div>
         </div>
         <div class="rows">
           <h2>What I'd improve</h2>
-          <div>
-            <ul>
-              <li>
-                A store followed straight away by a load from the same address can miss the new
-                value when it uses a constant offset.
-              </li>
-              <li>Nothing detects a stack overflow.</li>
-              <li>
-                Call only jumps to an address in a register. A version with the target in the
-                instruction would save a step.
-              </li>
-            </ul>
-          </div>
+          <div><p>The CPU doesn't detect a stack overflow, so I'd add a check for that.</p></div>
         </div>
-        <div class="rows"><a href="#uni">Back to uni work</a></div>
+        <div class="ends">
+          <a href="#coursework">Back to coursework</a><a href="#molecular-dynamics">Next: Molecular dynamics</a>
+        </div>
       </div>
     </main>
 
     <!-- ==================== MOLECULAR DYNAMICS (COMP3320) ==================== -->
     <main id="v-molecular-dynamics" hidden>
-      <div class="w intro" style="padding-bottom: 0">
+      <div class="w intro">
         <h1>Molecular dynamics</h1>
         <p>
-          A C simulation of atoms that all push and pull on each other. I profiled it, found what
-          was slow and cut the CPU cycles by about 25 times.
+          A C program that simulates atoms pushing and pulling on each other. I profiled it and
+          rewrote the slowest part.
         </p>
         <dl class="facts">
           <div>
@@ -785,57 +806,42 @@
           </div>
         </dl>
       </div>
-      <div class="w" style="padding-top: clamp(36px, 5vw, 64px)">
+      <div class="w">
         <figure class="wide">
-          <h3>Speedup from each change</h3>
+          <h3>CPU cycles at 2,744 atoms</h3>
           <div class="bars">
-            <div><span>Better memory layout</span><i style="width: 4%"></i><b>1.01x</b></div>
-            <div>
-              <span>Removing pow() and merging the loops</span><i style="width: 100%" class="hi"></i
-              ><b>25.5x</b>
-            </div>
+            <div><span>My earlier version</span><i style="width: 100%"></i><b>25.5</b></div>
+            <div><span>Final version</span><i style="width: 3.9%" class="hi"></i><b>1</b></div>
           </div>
-          <figcaption>
-            At 2,744 atoms. The layout is measured by run time and the second change by CPU cycles,
-            both against my own earlier version.
-          </figcaption>
+          <figcaption>Relative to the final version. I wrote both versions.</figcaption>
         </figure>
         <div class="rows">
           <h2>Background</h2>
           <div>
             <p>
               Every atom affects every other atom, so the work grows with the square of the number
-              of atoms. At 2,744 atoms, working out energy and forces for each pair took more than
-              99.9% of the run time.
+              of atoms. At 2,744 atoms, more than 99.9% of the run time went to working out the
+              energy and forces between pairs.
             </p>
-            <p>The job was to work out where the time went, then make it faster.</p>
+            <p>The assignment was to find out where the time was going and make it faster.</p>
           </div>
         </div>
         <div class="rows">
-          <h2>Design decisions</h2>
+          <h2>What I did</h2>
           <div>
-            <ul>
-              <li>
-                <b>Two memory layouts.</b> I stored each atom's data together in one version, and
-                each kind of data together in the other, then compared them with hardware counters.
-              </li>
-              <li>
-                <b>One loop instead of two.</b> Energy and force were separate passes that worked
-                out the same distances. I merged them.
-              </li>
-              <li>
-                <b>Multiplying instead of calling pow().</b> Seven pow() calls for every pair became
-                six multiplications, each building on the one before.
-              </li>
-            </ul>
+            <p>
+              I wrote the simulation in C and tried two ways of laying out the data in memory, using
+              hardware counters to compare them. After that, I profiled it and rewrote the slowest
+              part.
+            </p>
           </div>
         </div>
-        <figure class="wide" style="padding-top: 8px">
-          <h3>L1 cache misses by layout</h3>
+        <figure class="wide">
+          <h3>L1 cache misses by memory layout</h3>
           <div class="pic"><div class="ch" data-c="miss"></div></div>
           <figcaption>
-            Misses per 100 instructions. The second layout halves them, but the program only ran 1%
-            faster.
+            Misses per 100 instructions. Layout 2 had about half the misses, but the program only
+            ran 1% faster.
           </figcaption>
           <div data-t="miss"></div>
         </figure>
@@ -843,13 +849,12 @@
           <h2>Outcome</h2>
           <div>
             <p>
-              The final version used 25.5 times fewer cycles at 2,744 atoms, and at least 23 times
-              fewer at every size I tested. The number of instructions dropped by almost the same
-              amount.
+              At 2,744 atoms, the final version used 25.5 times fewer cycles than my earlier
+              version. It used at least 23 times fewer at every size I tested.
             </p>
             <p>
-              It peaked at 4.1 billion operations a second on Gadi and 4.5 billion on my own PC. On
-              Gadi that is about 4.5% of what one core can do in theory.
+              The peak was 4.1 billion operations a second on Gadi and 4.5 billion on my own PC. On
+              Gadi, that's only about 4.5% of what one core can do in theory.
             </p>
           </div>
         </div>
@@ -858,21 +863,17 @@
           <div>
             <ul>
               <li>
-                Halving the cache misses hardly changed the run time, because the pow() calls were
-                what took so long. I should profile first, then decide what to fix.
+                Halving the cache misses barely changed the run time. I should have profiled it
+                before deciding what to fix.
               </li>
               <li>
-                Some numbers looked worse after the speedup. The cache miss rate went up, but only
-                because there were far fewer instructions to divide by.
+                The cache miss rate looked worse after the speedup, but that was because there were
+                far fewer instructions to divide by.
               </li>
-              <li>I was new to C, and rebuilding the program structure took most of the effort.</li>
+              <li>I was new to C, so restructuring the program took most of my time.</li>
               <li>
-                My energy was wrong from the second step because the accelerations started at zero.
-                Working out the forces during setup fixed it.
-              </li>
-              <li>
-                I ran the counter tests once at first. Pinning the program to one core and repeating
-                three times cut the noise.
+                I only ran the counter tests once at first. Pinning the program to one core and
+                running it three times gave steadier numbers.
               </li>
             </ul>
           </div>
@@ -881,24 +882,24 @@
           <h2>What I'd improve</h2>
           <div>
             <p>
-              The main loop never used SIMD, because it updates both atoms in a pair and the inner
-              loop keeps changing length. That is the main reason it sits so far below the peak, so
-              restructuring that loop is what I'd do next.
+              The main loop doesn't use SIMD, which is the main reason it's so far below the peak.
+              I'd work on that next.
             </p>
           </div>
         </div>
-        <div class="rows"><a href="#uni">Back to uni work</a></div>
+        <div class="ends">
+          <a href="#coursework">Back to coursework</a><a href="#dna-kernel">Next: DNA distance kernel</a>
+        </div>
       </div>
     </main>
 
     <!-- ==================== ANU FORMULA SPORT ==================== -->
     <main id="v-formula-sport" hidden>
-      <div class="w intro" style="padding-bottom: 0">
+      <div class="w intro">
         <h1>ANU Formula Sport</h1>
         <p>
-          I was Delivery Lead and part of senior leadership for ANU's Formula Student team in 2026.
-          The team designs, builds and races its own car, and this year we came first overall in the
-          combustion class.
+          I was Delivery Lead for ANU's Formula Student team in 2026. We design, build and race our
+          own car, and this year we came first overall in the combustion class at FSAE-A.
         </p>
         <dl class="facts">
           <div>
@@ -919,7 +920,7 @@
           </div>
         </dl>
       </div>
-      <div class="w" style="padding-top: clamp(36px, 5vw, 64px)">
+      <div class="w">
         <figure class="wide">
           <div class="pic shot">
             <img
@@ -933,36 +934,75 @@
           <figcaption>Photo: shadowcat, FSAE-A media, 2026 competition</figcaption>
         </figure>
         <div class="rows">
+          <h2>FSAE-A 2026 results</h2>
+          <div>
+            <p>We came first overall in the internal combustion class, and first in five of the seven events below.</p>
+            <table class="res">
+              <tr>
+                <td>Overall</td>
+                <td>1st</td>
+              </tr>
+              <tr>
+                <td>Design</td>
+                <td>1st</td>
+              </tr>
+              <tr>
+                <td>Skid pad</td>
+                <td>1st</td>
+              </tr>
+              <tr>
+                <td>Acceleration</td>
+                <td>1st</td>
+              </tr>
+              <tr>
+                <td>Autocross</td>
+                <td>1st</td>
+              </tr>
+              <tr>
+                <td>Endurance</td>
+                <td>1st</td>
+              </tr>
+              <tr>
+                <td>Efficiency</td>
+                <td>2nd</td>
+              </tr>
+              <tr>
+                <td>Business</td>
+                <td>2nd</td>
+              </tr>
+            </table>
+          </div>
+        </div>
+        <div class="rows">
           <h2>My role</h2>
           <div>
             <p>
               As Delivery Lead I worked between the technical teams and operations to keep the
-              project on track. As part of senior leadership I helped decide how the team ran, and
-              planned the schedules people worked from.
+              project on track. I was also part of senior leadership, where I helped decide how the
+              team ran and planned the schedules people worked from.
             </p>
           </div>
         </div>
         <div class="rows">
-          <h2>What I led</h2>
+          <h2>What I did</h2>
           <div>
             <ul>
               <li>
-                <b>Getting the team to competition.</b> I coordinated travel, accommodation and
-                equipment for the interstate competition, and planned the team's schedule while we
-                were there.
+                I organised travel, accommodation and equipment for the interstate competition, and
+                planned the team's schedule while we were there.
               </li>
               <li>
-                <b>Test days.</b> I planned and organised them, so the car and drivers got time on
-                track before competition.
+                I planned and organised the test days, so the car and drivers got time on track
+                before competition.
               </li>
               <li>
-                <b>Keeping everyone on the same page.</b> I helped set up the team's SharePoint, and
-                wrote a weekly bulletin so the whole team knew what leadership had decided.
+                I helped set up the team's SharePoint, and wrote a weekly bulletin so the whole team
+                knew what leadership had decided.
               </li>
             </ul>
           </div>
         </div>
-        <div class="two" style="padding-top: 8px">
+        <div class="two">
           <figure>
             <div class="pic shot">
               <img
@@ -1006,10 +1046,9 @@
           <h2>Heel cup</h2>
           <div>
             <p>
-              I also designed new heel cups for the car. They hold the driver's heel in place at the
-              pedals, for better driver interaction.
+              I also designed new heel cups for the car. They hold the driver's heel in place at the pedals.
             </p>
-            <div class="pic shot" style="margin-top: 24px">
+            <div class="pic shot shot-below">
               <img
                 src="images/heel-cup.webp"
                 width="1800"
@@ -1019,46 +1058,6 @@
               />
             </div>
             <p class="cr">Rendered from my CAD model.</p>
-          </div>
-        </div>
-        <div class="rows">
-          <h2>FSAE-A 2026 results</h2>
-          <div>
-            <p>Team results in the internal combustion class.</p>
-            <table class="res" style="margin-top: 20px">
-              <tr>
-                <td>Overall</td>
-                <td>1st</td>
-              </tr>
-              <tr>
-                <td>Design</td>
-                <td>1st</td>
-              </tr>
-              <tr>
-                <td>Skid pad</td>
-                <td>1st</td>
-              </tr>
-              <tr>
-                <td>Acceleration</td>
-                <td>1st</td>
-              </tr>
-              <tr>
-                <td>Autocross</td>
-                <td>1st</td>
-              </tr>
-              <tr>
-                <td>Endurance</td>
-                <td>1st</td>
-              </tr>
-              <tr>
-                <td>Efficiency</td>
-                <td>2nd</td>
-              </tr>
-              <tr>
-                <td>Business</td>
-                <td>2nd</td>
-              </tr>
-            </table>
           </div>
         </div>
         <figure class="wide">
@@ -1071,20 +1070,21 @@
               loading="lazy"
             />
           </div>
-          <figcaption>The car back at ANU with what we won.</figcaption>
+          <figcaption>The car back at ANU with the trophies.</figcaption>
         </figure>
-        <div class="rows"><a href="#projects">Back to projects</a></div>
+        <div class="ends">
+          <a href="#projects">Back to projects</a><a href="#velocity">Next: Velocity Simulations</a>
+        </div>
       </div>
     </main>
 
     <!-- ==================== VELOCITY SIMULATIONS ==================== -->
     <main id="v-velocity" hidden>
-      <div class="w intro" style="padding-bottom: 0">
+      <div class="w intro">
         <img class="logo" src="images/velocity-logo.webp" alt="Velocity Simulations logo" />
         <h1>Velocity Simulations</h1>
         <p>
-          A sim racing business I started in Singapore and ran by myself. I designed the cockpits,
-          sourced the parts and looked after customers.
+          A sim racing business I started in Singapore and ran by myself. I designed the cockpits, sourced the parts and handled customer support.
         </p>
         <dl class="facts">
           <div>
@@ -1105,7 +1105,7 @@
           </div>
         </dl>
       </div>
-      <div class="w" style="padding-top: clamp(36px, 5vw, 64px)">
+      <div class="w">
         <figure class="wide">
           <div class="pic shot rig">
             <img
@@ -1153,18 +1153,19 @@
           <div>
             <ul>
               <li>
-                <b>Becoming an authorised Moza dealer.</b> It meant I could sell wheels and pedals
-                as well as cockpits. I put too much money into the first shipment, and it took a few
-                months to clear.
+                I became an authorised Moza dealer, so I could sell wheels and pedals as well as
+                cockpits. I put too much money into the first shipment, and it took a few months to
+                clear.
               </li>
               <li>
-                <b>Holding stock.</b> Each cockpit took 3 to 5 weeks to arrive, and I wanted that
-                down to 3 to 5 days. It took a few months to find a factory that could make 10 to 15
-                sets at a time, with labelled parts, protective packaging and proper quality checks.
+                Each cockpit took 3 to 5 weeks to arrive, and I wanted to get that down to 3 to 5
+                days by holding stock. It took a few months to find a factory that could make 10 to
+                15 sets at a time, with labelled parts, protective packaging and proper quality
+                checks.
               </li>
               <li>
-                <b>Finding somewhere to put it.</b> Over 60 boxes wasn't going to work in my
-                parents' living room, so I moved into a shared warehouse that charged by volume.
+                That came to over 60 boxes, which was too much for my parents' living room, so I
+                moved into a shared warehouse that charged by volume.
               </li>
             </ul>
           </div>
@@ -1173,8 +1174,8 @@
           <h2>How the design changed</h2>
           <div>
             <p>
-              I had no design training. I learned from online resources, customer feedback and a lot
-              of trial and error.
+              I didn't have any design training, so I learned from online resources, customer
+              feedback and a lot of trial and error.
             </p>
             <div class="ver">
               <figure>
@@ -1231,20 +1232,20 @@
           <div>
             <ul>
               <li>
-                <b>Aluminium profile and carbon steel.</b> The holes are pre-drilled, and the frame
-                weighs 31 kg.
+                It's made from aluminium profile and carbon steel. The holes are pre-drilled, and
+                the frame weighs 31 kg.
               </li>
               <li>
-                <b>Fits most people and most gear.</b> It adjusts for drivers from 120 to 190 cm and
-                takes wheels and pedals from all the main brands.
+                It adjusts for drivers from 120 to 190 cm, and takes wheels and pedals from all the
+                main brands.
               </li>
               <li>
-                <b>Markings etched into the frame.</b> You can line both sides up without measuring,
-                which makes it quicker to build.
+                There are markings etched into the frame, so you can line both sides up without
+                measuring.
               </li>
               <li>
-                <b>Built to add to.</b> Handbrake and shifter mounts, monitor mounts, a heel rest, a
-                PC mount and castor wheels all bolt on.
+                Handbrake and shifter mounts, monitor mounts, a heel rest, a PC mount and castor
+                wheels can be bolted on.
               </li>
             </ul>
           </div>
@@ -1291,9 +1292,9 @@
           <h2>Outcome</h2>
           <div>
             <ul>
-              <li>Designed more than 10 cockpits and accessories.</li>
-              <li>Cut support times from weeks to 2 or 3 days, including shipping.</li>
-              <li>Ran it at a profit, while studying and then during national service.</li>
+              <li>I designed more than 10 cockpits and accessories.</li>
+              <li>Support times went from weeks to 2 or 3 days, including shipping.</li>
+              <li>It made a profit. I ran it while studying, and then during national service.</li>
             </ul>
           </div>
         </div>
@@ -1302,18 +1303,20 @@
           <div>
             <ul>
               <li>
-                Stock ties up cash. After buying in bulk there was a lot less room to get things
-                wrong, and it was close at times.
+                Holding stock ties up a lot of cash. After buying in bulk there was a lot less room
+                to get things wrong, and it was close at times.
               </li>
-              <li>Start small with a new product line. The first Moza shipment taught me that.</li>
+              <li>I should have started smaller with the Moza products.</li>
               <li>
-                You can teach yourself design if you listen. I leaned on feedback from customers and
-                the sim racing community as I changed the design.
+                Feedback from customers and the sim racing community helped a lot when I was
+                changing the design.
               </li>
             </ul>
           </div>
         </div>
-        <div class="rows"><a href="#projects">Back to projects</a></div>
+        <div class="ends">
+          <a href="#projects">Back to projects</a><a href="#formula-sport">Next: ANU Formula Sport</a>
+        </div>
       </div>
     </main>
 
@@ -1327,6 +1330,20 @@
         <!-- To add an entry, copy a block from <div class="rows"> to its last </div>,
              paste it here at the top, then change the date and the text.
              A block can hold as many changes as you like, one <li> for each. -->
+        <div class="rows">
+          <h2>28 December 2026</h2>
+          <div>
+            <ul>
+              <li>Put my projects and coursework into one section on the home page, with tabs.</li>
+              <li>Rewrote most of the text to be plainer, and shortened the coursework pages.</li>
+              <li>Changed the accent colour from blue to terracotta.</li>
+              <li>Added a subtitle under my name, and an icon for the browser tab.</li>
+              <li>Made the text sizes, spacing and lines consistent, and marked the current page in the menu.</li>
+              <li>Added my resume, linked from the top menu, the About section and the footer.</li>
+            </ul>
+          </div>
+        </div>
+
         <div class="rows">
           <h2>25 December 2026</h2>
           <div>
@@ -1353,7 +1370,7 @@
             </ul>
           </div>
         </div>
-        <div class="rows"><a href="#home">Back to home</a></div>
+        <div class="ends"><a href="#home">Back to home</a></div>
       </div>
     </main>
 
@@ -1362,7 +1379,8 @@
     <aside class="contact-bar" aria-label="Contact">
       <a href="mailto:rishi.kanneganti@gmail.com"
         ><span class="long">rishi.kanneganti@gmail.com</span><span class="short">Email</span></a
-      ><a href="https://www.linkedin.com/in/rishi-kanneganti">LinkedIn</a>
+      ><a href="https://www.linkedin.com/in/rishi-kanneganti">LinkedIn</a
+      ><a href="rishi-kanneganti-resume.pdf" target="_blank">Resume</a>
     </aside>
 
     <!-- ==================== FOOTER, shown on every page ==================== -->
@@ -1370,6 +1388,7 @@
       <div class="w">
         <a href="mailto:rishi.kanneganti@gmail.com">rishi.kanneganti@gmail.com</a
         ><a href="https://www.linkedin.com/in/rishi-kanneganti">LinkedIn</a
+        ><a href="rishi-kanneganti-resume.pdf" target="_blank">Resume (PDF)</a
         ><a href="#changelog">Changelog</a>
         <p>&copy; 2026 Rishi Kanneganti, except photos credited to others</p>
       </div>
@@ -1378,6 +1397,7 @@
     <script src="js/chart-data.js"></script>
     <script src="js/charts.js"></script>
     <script src="js/display.js"></script>
+    <script src="js/work-list.js"></script>
     <script src="js/pages.js"></script>
     <script src="js/dunes.js"></script>
     <script src="js/contact-bar.js"></script>

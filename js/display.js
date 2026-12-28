@@ -1,4 +1,5 @@
-// The seven-segment display on the FPGA page, and its brightness slider.
+// The seven-segment display on the FPGA page and its brightness slider, and the
+// smaller drawing of it on the home page.
 {
   const DIGITS = [4, 2, 1, 3];
 
@@ -25,10 +26,21 @@
     return `<g transform="translate(${index * 138 + 2})">${segments.join("")}</g>`;
   };
 
-  document.querySelector("#seg").innerHTML =
+  const drawing =
     `<svg viewBox="0 0 520 192" role="img" aria-label="Four-digit display reading ${DIGITS.join("")}">` +
     DIGITS.map(drawDigit).join("") +
     "</svg>";
+  document.querySelector("#seg").innerHTML = drawing;
+
+  // On the home page each digit has its own brightness, from 0 to 1
+  const HOME_BRIGHTNESS = [1, 0.75, 1, 0.5];
+  const home = document.querySelector("#seg-home");
+  home.innerHTML = drawing;
+  home.querySelectorAll("g").forEach((digit, index) => {
+    digit.querySelectorAll(".on").forEach((segment) => {
+      segment.style.opacity = HOME_BRIGHTNESS[index];
+    });
+  });
 
   const slider = document.querySelector("#lv");
   const readout = document.querySelector("#lo");

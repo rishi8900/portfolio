@@ -18,8 +18,19 @@
     changelog: "Changelog",
   };
 
-  // Links that scroll to a part of the home page or the footer
-  const SECTIONS = ["about", "uni", "projects", "contact"];
+  // Links that scroll to a part of the home page or the footer, and the id they
+  // scroll to. js/work-list.js opens the right tab for projects and coursework.
+  const SECTIONS = { about: "about", projects: "work", coursework: "work", contact: "contact" };
+
+  // Underline the part of the menu a project page belongs to. Its last links
+  // start with "Back to projects" or "Back to coursework", so that says which.
+  function markMenu(name) {
+    const back = PAGES[name] && document.querySelector(`#v-${name} .ends a`);
+    document.querySelectorAll("nav a").forEach((link) => {
+      if (back && link.hash && link.hash === back.hash) link.setAttribute("aria-current", "true");
+      else link.removeAttribute("aria-current");
+    });
+  }
 
   function showPage(firstLoad) {
     const name = location.hash.slice(1);
@@ -32,10 +43,11 @@
         main.hidden = main.id !== "v-" + page;
       });
       document.body.classList.toggle("home", page === "home");
+      markMenu(name);
       document.title = PAGES[name] ? `${PAGES[name]}, ${SITE_NAME}` : SITE_NAME;
     }
 
-    if (SECTIONS.includes(name)) document.getElementById(name).scrollIntoView();
+    if (SECTIONS[name]) document.getElementById(SECTIONS[name]).scrollIntoView();
     else if (name || !firstLoad) scrollTo(0, 0);
   }
 
